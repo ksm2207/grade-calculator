@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="大学の成績評価計算を簡単に。">
+</head>
+
+<body>
+    <div id="app">
+        <header class="app-header">
+            <div class="container">
+                <h1>Grade Calculator</h1>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- View: Dashboard -->
+            <section id="dashboard-view" class="view active">
+                <header class="section-header">
+                    <h2>科目一覧</h2>
+                    <button id="add-subject-btn" class="btn btn-primary">
+                        <span class="icon">+</span> 科目を追加
+                    </button>
+                </header>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="search" id="dashboard-search" placeholder="検索...">
+                    </div>
+                    <div class="sort-group">
+                        <!-- Custom Select -->
+                        <div class="custom-select" id="sort-select">
+                            <div class="select-trigger" tabindex="0">
+                                <span id="current-sort-label">更新順</span>
+                                <span class="chevron">▼</span>
+                            </div>
+                            <div class="select-options hidden">
+                                <div class="option selected" data-value="updated">更新順</div>
+                                <div class="option" data-value="score">点数順</div>
+                                <div class="option" data-value="name">あいうえお順</div>
+                            </div>
+                        </div>
+                        <!-- Direction Toggle -->
+                        <button class="btn-icon" id="sort-direction-btn" title="昇順/降順">
+                            <span class="icon">⬇</span>
+                            <span class="label">降順</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="subject-list" class="grid-list">
+                    <!-- Subject cards will be injected here -->
+                    <div class="empty-state">
+                        <p>まだ科目が登録されていません。</p>
+                        <p>「科目を追加」ボタンから始めましょう。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Calculator / Details -->
+            <section id="calculator-view" class="view hidden">
+                <header class="section-header">
+                    <button id="back-to-dashboard-btn" class="btn btn-ghost">
+                        ← 一覧に戻る
+                    </button>
+                    <h2>科目詳細</h2>
+                </header>
+
+                <div class="card subject-editor">
+                    <div class="form-group">
+                        <label for="subject-name">科目名</label>
+                        <input type="text" id="subject-name" placeholder="例: 線形代数">
+                        <input type="text" id="subject-furigana" placeholder="ふりがな (任意)" class="mt-2 text-sm">
+                    </div>
+                    <div class="form-group inline-group">
+                        <label for="target-score">合格基準点</label>
+                        <input type="number" id="target-score" value="60" min="0" max="100">
+                    </div>
+                </div>
+
+                <div class="card calculation-summary">
+                    <h3>現在の状況</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <span class="label">獲得済み点数</span>
+                            <span class="value" id="current-total-score">0</span>
+                            <span class="unit">点</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">残り配分</span>
+                            <span class="value" id="remaining-percentage">100</span>
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                    <div id="prediction-message" class="alert info">
+                        ここに計算結果が表示されます。
+                    </div>
+                </div>
+
+                <div class="card evaluation-items">
+                    <div class="card-header">
+                        <h3>評価項目</h3>
+                        <button id="add-item-btn" class="btn btn-sm btn-secondary">+ 項目を追加</button>
+                    </div>
+                    <div id="items-list" class="items-list">
+                        <!-- Evaluation items will be injected here -->
+                    </div>
+                </div>
+
+                <div class="actions-footer">
+                    <button id="delete-subject-btn" class="btn btn-danger btn-ghost">この科目を削除</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
